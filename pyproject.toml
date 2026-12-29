@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+# The rules that Volatility 3 uses for itself, plus import order and bug patterns
+select = ["F", "E", "W", "G", "PIE", "UP", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

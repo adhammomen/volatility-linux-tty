@@ -1,0 +1,30 @@
+Terminal	Line	Typed	Keys	Notes
+
+pts/0	1	tmux new -s ops	tmux new -s ops<Enter>	
+pts/0	2	ls -l /srv/ledger	ls -l /srv/ledger<Enter>	
+pts/0	3	sudo systemctl status ssh --no-pager | head -4	sudo systemctl status ssh --no-pager | head -4<Enter>	
+pts/0	4	[masked]	[masked]	possible password
+pts/0	5	df -h /	df -h /<Enter>	
+pts/1	1	rv/ledger	rv/ledger<Enter>	start may be lost, before an input flush
+pts/1	2	sudo systemctl status ssh --no-pager | head -4	sudo systemctl status ssh --no-pager | head -4<Enter>	before an input flush
+pts/1	3	df -h /	df -h /<Enter>	
+pts/2	1	-perm -4000 -type f 2>/dev/null | head -5	-perm -4000 -type f 2>/dev/null | head -5<PasteEnd><Enter>	pasted, start may be lost, before an input flush
+pts/2	2	dash	dash<Enter>	before an input flush
+pts/2	3	echo lab-marker-other-shell; cat /etc/hostname	echo lab-marker-other-shell; cat /etc/hostname<Enter>	before an input flush
+pts/2	4	exit	exit<Enter>	before an input flush
+pts/2	5	python3 -q	python3 -q<Enter>	before an input flush
+pts/2	6	import os; os.listdir('/srv/ledger')	import os; os.listdir('/srv/ledger')<Enter>	before an input flush
+pts/2	7	exit()	exit()<Enter>	before an input flush
+pts/2	8	ssh -o StrictHostKeyChecking=no mira@127.0.0.1	ssh -o StrictHostKeyChecking=no mira@127.0.0.1<Enter>	before an input flush
+pts/2	9	sudo wc -l /etc/shadow	sudo wc -l /etc/shadow<Enter>	
+pts/2	10	[masked]	[masked]	possible password
+pts/2	11	clear; uptime	clear; uptime<Enter>	
+pts/2	12	tail -1 /srv/ledger/accounts.csv	tail -1 /srv/ledger/accounts.csv<Enter>	
+pts/3	1	clear; uptime	clear; uptime<Enter>	
+pts/3	2	tail -1 /srv/ledger/accounts.csv	tail -1 /srv/ledger/accounts.csv<Enter>	
+pts/4	1	id -un	id -un<Enter>	
+pts/4	2	uname -r	uname -r<Enter>	
+pts/4	3	head -2 /srv/ledger/accounts.csv	head -2 /srv/ledger/accounts.csv<Enter>	
+pts/4	4	echo lab-marker-callback	echo lab-marker-callback<Enter>	
+tty1	1	head -3 /srv/ledger/accounts.csv	head -3 /srv/ledger/accounts.csv<Enter>	
+tty1	2	who -b	who -b<Enter>	

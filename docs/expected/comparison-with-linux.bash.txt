@@ -1,0 +1,37 @@
+session   linux.bash  typed       screen      closed      command
+admin     yes         yes         yes         -           tmux new -s ops
+admin     yes         yes         yes         -           ls -l /srv/ledger
+admin     yes         yes         yes         -           sudo systemctl status ssh --no-pager | head -4
+admin     yes         yes         yes         -           df -h /
+intruder  yes         -           yes         -           unset HISTFILE; set +o history
+intruder  -           -           yes         -           id; hostname
+intruder  -           -           yes         -           cat /srv/ledger/acc
+intruder  -           -           yes         -           find / -perm -4000 -type f 2>/dev/null | head -5
+intruder  -           yes         yes         -           dash
+intruder  -           yes         -           -           echo lab-marker-other-shell; cat /etc/hostname
+intruder  -           yes         yes         -           python3 -q
+intruder  -           yes         yes         -           import os; os.listdir('/srv/ledger')
+intruder  -           yes         yes         -           exit()
+intruder  -           yes         yes         -           ssh -o StrictHostKeyChecking=no mira@127.0.0.1
+intruder  yes         yes         yes         -           sudo wc -l /etc/shadow
+intruder  yes         yes         yes         -           clear; uptime
+intruder  yes         yes         yes         -           tail -1 /srv/ledger/accounts.csv
+closed    -           -           -           yes         w -h -s
+closed    -           -           -           yes         cp /srv/ledger/accounts.csv /tmp/.a1.csv
+closed    -           -           -           yes         gzip /tmp/.a1.csv
+closed    -           -           -           yes         ls -la /tmp/.a1.csv.gz
+closed    -           -           -           yes         echo lab-marker-closed-session
+closed    -           -           -           yes         rm -f /tmp/.a1.csv.gz
+callback  -           yes         yes         -           id -un
+callback  -           yes         yes         -           uname -r
+callback  -           yes         yes         -           head -2 /srv/ledger/accounts.csv
+callback  -           yes         yes         -           echo lab-marker-callback
+console   yes         yes         yes         -           head -3 /srv/ledger/accounts.csv
+console   yes         yes         yes         -           who -b
+
+admin: 4 commands; linux.bash 4, typed 4, screen 4, closed 0; any of ours 4
+intruder: 13 commands; linux.bash 4, typed 9, screen 12, closed 0; any of ours 13
+closed: 6 commands; linux.bash 0, typed 0, screen 0, closed 6; any of ours 6
+callback: 4 commands; linux.bash 0, typed 4, screen 4, closed 0; any of ours 4
+console: 2 commands; linux.bash 2, typed 2, screen 2, closed 0; any of ours 2
+all: 29 commands; linux.bash 10, typed 19, screen 22, closed 6; any of ours 29

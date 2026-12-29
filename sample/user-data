@@ -1,0 +1,36 @@
+#cloud-config
+# Every name, password and file in this machine is invented for the sample.
+ssh_pwauth: true
+users:
+  - default
+  - name: mira
+    shell: /bin/bash
+    lock_passwd: false
+    sudo: "ALL=(ALL) ALL"
+    ssh_authorized_keys: ["@KEY@"]
+  - name: svc-deploy
+    shell: /bin/bash
+    lock_passwd: false
+    sudo: "ALL=(ALL) ALL"
+    ssh_authorized_keys: ["@KEY@"]
+chpasswd:
+  expire: false
+  users:
+    - {name: mira, password: Harbour-Lamp-42, type: text}
+    - {name: svc-deploy, password: Quiet-Otter-77, type: text}
+write_files:
+  - path: /srv/ledger/accounts.csv
+    permissions: "0644"
+    content: |
+      account,holder,balance
+      1001,Example Bakery,420.00
+      1002,Sample Cycles,1310.50
+  - path: /srv/www/stage.sh
+    permissions: "0644"
+    content: |
+      echo "stage two: nothing here, this is a lab file"
+      uname -r
+package_update: false
+package_upgrade: false
+runcmd:
+  - systemctl disable --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer dnf-makecache.timer || true
